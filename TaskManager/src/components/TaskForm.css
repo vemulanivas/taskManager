@@ -1,0 +1,203 @@
+/**
+ * TaskForm.css - Styling for the task form component
+ * 
+ * CSS Concepts:
+ * - Display Flexbox for layout
+ * - Responsive input styling
+ * - Focus states and transitions
+ * - Error states with visual feedback
+ */
+
+.task-form {
+  margin-bottom: calc(var(--spacing-unit) * 3);
+  padding: calc(var(--spacing-unit) * 2);
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 1.5);
+}
+.form-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 1rem;
+  margin-bottom: var(--spacing-unit);
+}
+.input-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.task-input {
+  flex: 1;
+  padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 2);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background-color: white;
+  color: var(--text-primary);
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Input error state */
+.task-input.input-error {
+  border-color: var(--danger-color);
+  background-color: rgba(239, 68, 68, 0.05);
+}
+
+.task-input.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Input success state */
+.task-input.input-success {
+  border-color: var(--success-color);
+  background-color: rgba(16, 185, 129, 0.05);
+}
+
+.task-input.input-success:focus {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* Form controls row */
+.form-controls {
+  display: flex;
+  gap: calc(var(--spacing-unit) * 2);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Priority select */
+.priority-select {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-unit);
+}
+
+.priority-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.priority-dropdown {
+  padding: calc(var(--spacing-unit) * 1.25) var(--spacing-unit);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background-color: white;
+  color: var(--text-primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.priority-dropdown:hover {
+  border-color: var(--primary-color);
+}
+
+.priority-dropdown:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Add button */
+.add-btn {
+  padding: calc(var(--spacing-unit) * 1.25) calc(var(--spacing-unit) * 2.5);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.add-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.add-btn:active {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Error message */
+.error-message {
+  color: var(--danger-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: calc(var(--spacing-unit) * 1.25) var(--spacing-unit);
+  background-color: rgba(239, 68, 68, 0.1);
+  border-left: 4px solid var(--danger-color);
+  border-radius: 4px;
+  animation: slideDown 0.3s ease;
+}
+
+/* Success message */
+.success-message {
+  color: var(--success-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: calc(var(--spacing-unit) * 1.25) var(--spacing-unit);
+  background-color: rgba(16, 185, 129, 0.1);
+  border-left: 4px solid var(--success-color);
+  border-radius: 4px;
+  animation: slideDown 0.3s ease;
+}
+
+/* Character counter */
+.char-count {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-align: right;
+  margin-top: var(--spacing-unit);
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .task-form {
+    padding: calc(var(--spacing-unit) * 1.5);
+  }
+
+  .form-controls {
+    flex-direction: column;
+    gap: var(--spacing-unit);
+  }
+
+  .priority-select {
+    width: 100%;
+  }
+
+  .priority-dropdown {
+    flex: 1;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
+  .task-input {
+    padding: calc(var(--spacing-unit) * 1.25) var(--spacing-unit);
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}

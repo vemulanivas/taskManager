@@ -1,0 +1,67 @@
+/**
+ * TaskList.css - Styling for the task list component
+ * 
+ * CSS Concepts:
+ * - Flexbox for layout
+ * - CSS Grid for list items
+ * - Transitions and animations
+ * - Responsive design
+ */
+
+.task-list-container {
+  margin: calc(var(--spacing-unit) * 2) 0;
+  animation: fadeIn 0.4s ease;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: calc(var(--spacing-unit) * 2);
+  padding-bottom: calc(var(--spacing-unit) * 1.5);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.list-header h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.list-count {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: calc(var(--spacing-unit) * 0.75) calc(var(--spacing-unit) * 1.5);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-unit);
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .task-list-container {
+    margin: calc(var(--spacing-unit)) 0;
+  }
+
+  .list-header {
+    flex-direction: column;
+    gap: var(--spacing-unit);
+    align-items: flex-start;
+  }
+
+  .list-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .list-count {
+    width: 100%;
+    text-align: center;
+  }
+}
