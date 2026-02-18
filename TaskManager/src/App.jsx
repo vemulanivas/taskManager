@@ -192,7 +192,7 @@ function App() {
             className={`filter-btn ${filter === 'completed' ? 'active' : ''}`}
             onClick={() => setFilter('completed')}
           >
-            Completed ({completedCount})
+            Completes ({completedCount})
           </button>
         </div>
 
